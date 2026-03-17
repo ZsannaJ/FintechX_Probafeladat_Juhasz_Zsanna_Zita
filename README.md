@@ -15,7 +15,7 @@ A kódot a Clean Code elvei szerint strukturáltam: konstansok és segédfüggv�
 
 ## Részfeladatok és a rájuk fordított idő
 
-A feladat megoldása során minden lépést időkövetéssel dokumentáltam ami az alábbiakban látható:
+A feladat megoldása során minden lépést időkövetéssel dokumentáltam, ami az alábbiakban látható:
 
 | Feladat | Időtartam | Megjegyzés |
 |---|---|---|
@@ -35,7 +35,32 @@ A feladat megoldása során minden lépést időkövetéssel dokumentáltam ami 
 ### Puppeteer
 
 Ebben a mappában található a feladat megoldása kizárólag Puppeteer használatával.
+```text
+Puppeteer/
+├── index.js                    - A fő futtató script, ami végrehajtja a tesztfolyamatot
+├── selectors.js                - Szelektorok
+├── data.js                     - Tesztadatok
+├── helpers.js                  - Segédfüggvények  
+└── package.json
+```
 
 ### Gherkin
 
 Ebben a mappában található a feladat megoldása Gherkin nyelven, szintén Puppeteer használatával, és futtatása egy Cucumber feature-ben.
+```text
+Gherkin/
+├── features/
+│   ├── outlook_email.feature       - A Gherkin nyelven írt forgatókönyv
+│   ├── step_definitions/           
+│   │   └── steps.js                - A Cucumber lépésdefiníciói, amik összekötik a Gherkin forgatókönyvet a JavaScript kóddal
+│   └── support/
+│       ├── hooks.js                - Before és After horgok, amik lefutnak a tesztek előtt, illetve után 
+│       └── world.js                - A tesztkörnyezet globális állapota
+├── src/
+│   ├── selectors.js                - Szelektorok
+│   ├── data.js                     - Tesztadatok
+│   ├── helpers.js                  - Segédfüggvények
+│   └── outlookController.js        - Végrehajtó függvények
+├── cucumber.js                     - A Cucumber futtatási beállításai
+└── package.json
+```
