@@ -1,24 +1,24 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
-const DATA = require('../../src/data');
-const {
-    loginToOutlook,
-    sendEmail,
-    findSentEmail,
-    deleteAllSentEmails
-} = require('../../src/outlookController');
+const LoginService = require('../../src/services/LoginService');
+const EmailComposerService = require('../../src/services/EmailComposerService');
+const SentItemsService = require('../../src/services/SentItemsService');
 
 Given('I am logged into my Outlook account', async function () {
-    await loginToOutlook(this.page);
+    const loginService = new LoginService(this.page);
+    await loginService.loginToOutlook();
 });
 
 When('I send an email to my Gmail address with a random subject', async function () {
-    await sendEmail(this.page);
+    const emailService = new EmailComposerService(this.page);
+    await emailService.sendEmail();
 });
 
 Then('an email with the matching subject should appear in the Sent folder', async function () {
-    await findSentEmail(this.page);
+    const sentItemsService = new SentItemsService(this.page);
+    await sentItemsService.findSentEmail();
 });
 
 Then('I delete all emails from the Sent items folder to clean up', async function () {
-    await deleteAllSentEmails(this.page);
+    const sentItemsService = new SentItemsService(this.page);
+    await sentItemsService.deleteAllSentEmails();
 });

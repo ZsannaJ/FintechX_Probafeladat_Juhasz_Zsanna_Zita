@@ -29,6 +29,8 @@ A feladat megoldása során minden lépést időkövetéssel dokumentáltam, ami
 | Cucumber JS és Gherkin alapjainak áttekintése | 1 óra 26 perc | A működés és a tesztstruktúra megértése |
 | A feladat Cucumber alapú megoldásának megtervezése | 24 perc | Utánanéztem az ajánlott használati módoknak (feature struktúra, részletesség stb.) |
 | Cucumber projekt létrehozása a korábbi Puppeteer kód újrafelhasználásával | 1 óra 48 perc | A korábban elkészített Puppeteer logikát integráltam a tesztkörnyezetbe |
+| **Korábbi Puppeteer project tisztítása** | 3 óra 22 perc ||
+| **Korábbi Gherkin project tisztítása** | 34 perc ||
 
 ## Projektek belső felépítése
 
